@@ -94,7 +94,7 @@
         iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
       }
     }
-    if (link.matches('a[href*="/assets/infographics/"],a[href*="資訊圖"],a[href*="一頁式"]')) {
+    if (link.matches('a[data-course-infographic],a[href*="/assets/infographics/"],a[href*="資訊圖"],a[href*="一頁式"]')) {
       if (course) track("infographic_open", { course_id: course, once_key: "infographic_open:" + course });
     }
   });
