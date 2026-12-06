@@ -145,15 +145,17 @@
     general.addEventListener("click", () => { practiceRecorded = false; });
     formal.addEventListener("click", () => { quizRecorded = false; });
     list.addEventListener("change", event => {
-      if (practiceRecorded || formal.classList.contains("active") || !event.target.matches("input[type=radio]")) return;
+      if (!event.target.matches("input[type=radio]")) return;
+      if (formal.classList.contains("active")) {
+        // Match the committee area: answering any formal-quiz question starts one attempt.
+        if (quizRecorded) return;
+        quizRecorded = true;
+        track("quiz_complete", details);
+        return;
+      }
+      if (practiceRecorded) return;
       practiceRecorded = true;
       track("practice_start", details);
-    });
-    submit.addEventListener("click", () => {
-      if (quizRecorded || !formal.classList.contains("active")) return;
-      // Anonymous public usage: every submitted attempt counts, even if incomplete.
-      quizRecorded = true;
-      track("quiz_complete", details);
     });
   }
 
