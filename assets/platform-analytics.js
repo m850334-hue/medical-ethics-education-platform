@@ -151,8 +151,7 @@
     });
     submit.addEventListener("click", () => {
       if (quizRecorded || !formal.classList.contains("active")) return;
-      const questions = list.querySelectorAll(".q");
-      if (!questions.length || Array.from(questions).some(q => !q.querySelector("input[type=radio]:checked"))) return;
+      // Anonymous public usage: every submitted attempt counts, even if incomplete.
       quizRecorded = true;
       track("quiz_complete", details);
     });
