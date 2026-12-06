@@ -25,13 +25,11 @@
     .info-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(31,54,78,.05)}
     .thumb{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#e8efef;border:0;border-bottom:1px solid var(--line);cursor:pointer}
     .card-body{padding:15px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.code{color:var(--teal);font-weight:900;letter-spacing:.08em}.card-body h2{font-size:1.08rem;line-height:1.5;margin:0;flex:1}.mini-actions{display:flex;align-items:center;gap:6px}.mini-action{border:1px solid #b9d2d3;border-radius:7px;background:#fff;color:var(--teal-dark);cursor:pointer;font-size:.78rem;font-weight:800;line-height:1;padding:7px 9px;text-decoration:none;white-space:nowrap}.mini-action.primary{background:var(--teal);border-color:var(--teal);color:#fff}.mini-action:hover{border-color:var(--teal-dark)}.mini-action.primary:hover{background:var(--teal-dark)}
-    dialog{width:min(1000px,94vw);max-height:94vh;border:0;border-radius:16px;padding:0;box-shadow:0 24px 70px rgba(18,39,60,.28)}dialog::backdrop{background:rgba(14,31,48,.76)}
-    .dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-bottom:1px solid var(--line);padding:14px 18px}.dialog-head strong{line-height:1.4}
-    .close{border:0;border-radius:8px;background:var(--soft);color:var(--teal-dark);font-size:1rem;font-weight:900;padding:9px 13px;cursor:pointer}.full-image{display:block;width:100%;height:auto;background:#fff}
     @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:740px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.series-note{align-items:flex-start;flex-direction:column}.content{padding-inline:16px}}
     @media(max-width:480px){.grid{grid-template-columns:1fr}.topbar{padding-inline:18px}.hero{padding-inline:20px}}
   </style>
+<link rel="stylesheet" href="assets/infographic-viewer.css">
 </head>
 <body>
 <header class="site-identity">
@@ -67,7 +65,7 @@
     <section class="grid" id="gallery" aria-label="第一系列與第二系列一頁式資訊圖"></section>
   </main>
 
-  <dialog id="viewer" aria-labelledby="viewer-title">
+  <dialog class="infographic-viewer" id="viewer" aria-labelledby="viewer-title">
     <div class="dialog-head"><strong id="viewer-title"></strong><button class="close" type="button">關閉</button></div>
     <img class="full-image" id="viewer-image" alt="">
   </dialog>

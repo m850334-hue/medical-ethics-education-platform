@@ -133,7 +133,32 @@
     });
   }
   setupYouTubeTracking();
-  window.PlatformAnalytics = { track };
+  function bindQuiz(course, series) {
+    const list = document.getElementById("list");
+    const general = document.getElementById("l");
+    const formal = document.getElementById("f");
+    const submit = document.getElementById("submit");
+    let practiceRecorded = false;
+    let quizRecorded = false;
+    const details = { course_id: course, series_id: series };
+
+    general.addEventListener("click", () => { practiceRecorded = false; });
+    formal.addEventListener("click", () => { quizRecorded = false; });
+    list.addEventListener("change", event => {
+      if (practiceRecorded || formal.classList.contains("active") || !event.target.matches("input[type=radio]")) return;
+      practiceRecorded = true;
+      track("practice_start", details);
+    });
+    submit.addEventListener("click", () => {
+      if (quizRecorded || !formal.classList.contains("active")) return;
+      const questions = list.querySelectorAll(".q");
+      if (!questions.length || Array.from(questions).some(q => !q.querySelector("input[type=radio]:checked"))) return;
+      quizRecorded = true;
+      track("quiz_complete", details);
+    });
+  }
+
+  window.PlatformAnalytics = { track, bindQuiz };
 })();
 
 
