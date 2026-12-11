@@ -139,20 +139,16 @@
     const formal = document.getElementById("f");
     const submit = document.getElementById("submit");
     let practiceRecorded = false;
-    let quizRecorded = false;
     const details = { course_id: course, series_id: series };
 
     general.addEventListener("click", () => { practiceRecorded = false; });
-    formal.addEventListener("click", () => { quizRecorded = false; });
+    formal.addEventListener("click", () => { });
+    submit.addEventListener("click", () => {
+      if (formal.classList.contains("active")) track("quiz_complete", details);
+    });
     list.addEventListener("change", event => {
       if (!event.target.matches("input[type=radio]")) return;
-      if (formal.classList.contains("active")) {
-        // Match the committee area: answering any formal-quiz question starts one attempt.
-        if (quizRecorded) return;
-        quizRecorded = true;
-        track("quiz_complete", details);
-        return;
-      }
+      if (formal.classList.contains("active")) return;
       if (practiceRecorded) return;
       practiceRecorded = true;
       track("practice_start", details);
