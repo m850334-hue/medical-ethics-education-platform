@@ -12,3 +12,7 @@ https://m850334-hue.github.io/medical-ethics-education-platform/
 
 - 主平台：`m850334-hue/medical-ethics-education-platform`
 - 委員服務：`m850334-hue/medical-ethics-learning-test`
+
+GitHub 的舊提交是版本歷史，不代表仍在線上；Cloudflare 的舊部署是回復用紀錄，不是第二個入口。正式判斷只看兩個專案的 `main` 與 Cloudflare Production。
+
+筆電交接資料夾固定命名為 `醫倫微課程_維護交接`，完整結構與各檔案用途請看工作區的 `FINAL-HANDOFF.md`。
